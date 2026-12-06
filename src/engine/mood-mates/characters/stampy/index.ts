@@ -2,7 +2,7 @@ import type { CharacterRaw } from '../../types';
 import { BLOCK_SLOTS, fxEmotions } from '../fx-emotions';
 import { MOVES_GROUP, microMoves } from '../moves';
 import { cardFlip, cornerPeel } from './clips';
-import { STAMPY_BASE_ANIMS, STAMPY_EMOTIONS, STAMPY_JOY } from './emotions';
+import { STAMPY_BASE_ANIMS, STAMPY_EMOTIONS } from './emotions';
 import { STAMPY_RINGS } from './eyes';
 import { STAMPY_PALETTE } from './palette';
 import { STAMPY_BODY } from './shape';
@@ -27,11 +27,7 @@ export const stampy: CharacterRaw = {
     { slot: 'squash', ms: 40 },
   ],
   props: [...STATE_PROPS],
-  extraEmotions: [
-    ...STAMPY_STATES,
-    STAMPY_JOY,
-    ...microMoves({ calm: 'calm', arc: 'joy', dot: 'squash', flat: true }),
-  ],
+  extraEmotions: [...STAMPY_STATES, ...microMoves({ calm: 'calm', arc: 'joy', dot: 'squash', flat: true })],
   emotionGroups: [...STATE_GROUPS, MOVES_GROUP],
   backFace: { lighten: 0.55, text: '$' },
   clips: { cornerPeel, cardFlip },
