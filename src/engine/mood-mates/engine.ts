@@ -550,6 +550,10 @@ export interface IdleConfig {
 
 const THEME_FADE_MS = 360;
 const FOLLOW_EASE = 0.12;
+const TEMPO = 0.8;
+const FOLD_STEP = /^(un)?fold\d+$/;
+const FOLD_STEP_MS = 20;
+const FOLD_SPEED = 45;
 
 export interface EngineOptions {
   character?: string;
@@ -650,6 +654,9 @@ export class EmotionEngine {
   private lastActivity: number;
   private idle: IdleConfig | null;
   private dt = 0;
+  private realDt = 0;
+  private clock = performance.now();
+  private clockReal = this.clock;
 
   constructor(target: string | HTMLElement, opts: EngineOptions = {}) {
     const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
@@ -751,7 +758,8 @@ export class EmotionEngine {
       def = this.getDef(this.fallbackId);
       if (!def) return false;
     }
-    const now = performance.now();
+    const real = performance.now();
+    const now = this.engineTime(real);
     const prevId = this.def ? this.def.id : null;
     this.prevPose = this.lastPose ? clonePose(this.lastPose) : null;
     this.inertia.begin(this.lastPose);
@@ -781,7 +789,7 @@ export class EmotionEngine {
       : null;
     this.seqExprIdx = 0;
     this.seqCycle = 0;
-    if (!o.auto) this.lastActivity = now;
+    if (!o.auto) this.lastActivity = real;
 
     this.poolPos = 0;
     this.ringBlinkQ = [];
@@ -874,7 +882,9 @@ export class EmotionEngine {
     const from = this.lastPose;
     this.theme = makeTheme(body, eyes);
     this.themeFade =
-      !instant && from ? { at: performance.now(), body: from.body.color, eyes: from.left.color } : null;
+      !instant && from
+        ? { at: this.engineTime(performance.now()), body: from.body.color, eyes: from.left.color }
+        : null;
     if (!this.active) this.renderStatic();
     return this;
   }
@@ -897,7 +907,7 @@ export class EmotionEngine {
     this.lastClip = name;
     this.clip = {
       def,
-      start: performance.now(),
+      start: this.engineTime(performance.now()),
       strength: strength == null ? 1 : strength,
       exprIdx: 0,
     };
@@ -922,11 +932,33 @@ export class EmotionEngine {
   }
 
   bounce(): this {
-    if (this.bounceAt < 0) this.bounceAt = performance.now();
+    if (this.bounceAt < 0) this.bounceAt = this.engineTime(performance.now());
     return this;
   }
 
+  private engineTime(real: number): number {
+    this.clock += Math.max(0, real - this.clockReal) * TEMPO;
+    this.clockReal = real;
+    return this.clock;
+  }
+
+  private routeFold(slot: string): boolean {
+    const from = this.exprSlot;
+    if (slot === from || FOLD_STEP.test(slot) || FOLD_STEP.test(from)) return false;
+    const kind = slot === 'arc' ? 'fold' : from === 'arc' ? 'unfold' : null;
+    const family = this.character.eyeFamily;
+    if (!kind || !family[`${kind}0`]) return false;
+    this.ringBlinkQ = [];
+    let i = 0;
+    for (; family[`${kind}${i}`]; i++) {
+      this.ringBlinkQ.push({ at: this.clock + i * FOLD_STEP_MS, slot: `${kind}${i}`, speed: FOLD_SPEED });
+    }
+    this.ringBlinkQ.push({ at: this.clock + i * FOLD_STEP_MS, slot, speed: FOLD_SPEED });
+    return true;
+  }
+
   private setExpr(slot: string, speed?: number): void {
+    if (this.routeFold(slot)) return;
     if (slot === this.exprSlot && this.ringSpring.x >= 0.999) return;
     const pair = this.character.eyeFamily[slot];
     if (!pair) return;
@@ -1028,10 +1060,12 @@ export class EmotionEngine {
     this.ball.destroy();
   }
 
-  tick(now: number): void {
-    this.dt = this.lastTick ? clamp((now - this.lastTick) / 1000, 0.001, 0.05) : 1 / 60;
-    this.lastTick = now;
-    if (this.idle && !this.isTouring) this.checkIdle(now);
+  tick(real: number): void {
+    this.realDt = this.lastTick ? clamp((real - this.lastTick) / 1000, 0.001, 0.05) : 1 / 60;
+    this.dt = this.realDt * TEMPO;
+    this.lastTick = real;
+    if (this.idle && !this.isTouring) this.checkIdle(real);
+    const now = this.engineTime(real);
     const pose = this.compose(now, 0);
     this.inertia.apply(pose, now);
     pose.mouth = this.mouthPose(pose);
@@ -1166,7 +1200,7 @@ export class EmotionEngine {
     pose.left.ring = this.ringCur[0];
     pose.right.ring = this.ringCur[1];
 
-    const k = 1 - Math.exp(-5.66 * dt);
+    const k = 1 - Math.exp(-5.66 * this.realDt);
     const gazeOn = def.gaze !== false || (def.raw.bare === true && (!this.seq || this.seq.done));
     const gx = gazeOn ? this.gaze.tx : 0;
     const gy = gazeOn ? this.gaze.ty : 0;
@@ -1221,7 +1255,8 @@ export class EmotionEngine {
 
     const follow = this.character.headFollow;
     if (follow) {
-      this.followMix += ((this.clip ? 0 : 1) - this.followMix) * (1 - Math.exp(-dt / FOLLOW_EASE));
+      const authored = this.clip || (def.raw.bare === true && this.seq && !this.seq.done);
+      this.followMix += ((authored ? 0 : 1) - this.followMix) * (1 - Math.exp(-dt / FOLLOW_EASE));
       applyHeadFollow(pose, this.restEyes, follow, this.followMix);
     }
 

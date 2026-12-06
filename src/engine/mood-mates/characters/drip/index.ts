@@ -66,4 +66,5 @@ export const drip = rimCharacter({
     '#7FCBA6',
   ),
   rings: RINGS,
+  eye: 1.12,
 });

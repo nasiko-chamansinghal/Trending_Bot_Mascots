@@ -54,7 +54,7 @@ export const joyFoldBoing: ClipDef = {
   ],
 };
 
-const HOP_MS = 1800;
+const HOP_MS = 2200;
 const HOPS = track([...HOP_KEYS, [HOP_MS, {}]]);
 
 export const happyHop: ClipDef = {

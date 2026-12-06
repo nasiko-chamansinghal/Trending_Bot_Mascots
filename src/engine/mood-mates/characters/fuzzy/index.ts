@@ -49,5 +49,6 @@ export const fuzzy = rimCharacter({
     '#FFA3A0',
   ),
   rings: FACE,
+  eye: 1.12,
   fear: [1.1, 1.1],
 });

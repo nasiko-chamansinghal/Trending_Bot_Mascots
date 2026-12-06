@@ -65,5 +65,6 @@ export const blobby = rimCharacter({
     '#F5A77A',
   ),
   rings: FACE,
+  eye: 1.12,
   fear: [1.1, 1.1],
 });

@@ -157,4 +157,5 @@ export const germy = rimCharacter({
     '#A8D3B0',
   ),
   rings: FACE,
+  eye: 1.12,
 });

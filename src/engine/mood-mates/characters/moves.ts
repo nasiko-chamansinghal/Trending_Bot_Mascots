@@ -10,6 +10,7 @@ const ARCH_CURL = 0.2;
 const ARCH_GAP = 0.68;
 const ARCH_STEPS = 48;
 const CAP_STEPS = 16;
+const FOLD_STEPS = 12;
 const FLAT_LOOK: Point = [14, 10];
 const FLAT_SQUEEZE = 0.5;
 
@@ -47,27 +48,32 @@ export const HOP_LAND_MS = 1300;
 
 export const HOP_KEYS: BodyKey[] = [
   [0, {}],
-  [120, { scaleX: 1.1, scaleY: 0.9, y: 2 }],
-  [200, { scaleX: 0.94, scaleY: 1.1, y: -12, x: 4, rotate: 6, pitch: 10 * D, turn: 6 * D }],
-  [330, { scaleX: 1, scaleY: 1.03, y: -30, x: 10, rotate: 10, pitch: 14 * D, turn: 10 * D }],
-  [460, { scaleX: 0.97, scaleY: 1.05, y: -10, x: 14, rotate: 6 }],
-  [530, { scaleX: 1.12, scaleY: 0.88, y: 2, x: 14, rotate: 0, pitch: 6 * D, turn: 4 * D }],
-  [610, { scaleX: 1.08, scaleY: 0.92, y: 1 }],
-  [690, { scaleX: 0.94, scaleY: 1.1, y: -12, x: 6, rotate: -6, pitch: 10 * D, turn: -6 * D }],
-  [820, { scaleX: 1, scaleY: 1.03, y: -30, x: -6, rotate: -10, pitch: 14 * D, turn: -10 * D }],
-  [950, { scaleX: 0.97, scaleY: 1.05, y: -10, x: -13, rotate: -6 }],
-  [1020, { scaleX: 1.12, scaleY: 0.88, y: 2, x: -14, rotate: 0, pitch: 6 * D, turn: -4 * D }],
-  [1100, { scaleX: 1.04, scaleY: 0.96, y: 0 }],
-  [1180, { scaleX: 0.98, scaleY: 1.04, y: -10, x: -6, rotate: 3, pitch: 8 * D, turn: 0 }],
-  [HOP_LAND_MS, { scaleX: 1.06, scaleY: 0.94, y: 1, x: 0, rotate: 0, pitch: 4 * D }],
-  [1420, { scaleX: 1, scaleY: 1, y: 0, pitch: 0 }],
+  [150, { scaleX: 1, scaleY: 1, y: 0 }],
+  [250, { scaleX: 1.07, scaleY: 0.94, y: 2 }],
+  [330, { scaleX: 0.97, scaleY: 1.09, y: -16, rotate: -3, pitch: 6 * D, turn: -2 * D }],
+  [420, { scaleX: 0.99, scaleY: 1.04, y: -24, rotate: -7, pitch: 12 * D, turn: -6 * D }],
+  [600, { scaleX: 1, scaleY: 1.01, y: -16, rotate: -13, pitch: 14 * D, turn: -9 * D }],
+  [780, { scaleX: 1, scaleY: 1, y: -2, rotate: -17, pitch: 14 * D, turn: -10 * D }],
+  [830, { scaleX: 1.06, scaleY: 0.9, y: 2, rotate: -15, pitch: 13 * D, turn: -8 * D }],
+  [930, { scaleX: 0.98, scaleY: 1.06, y: -12, rotate: -6, pitch: 13 * D, turn: -3 * D }],
+  [1010, { scaleX: 0.99, scaleY: 1.04, y: -20, rotate: 0, pitch: 13 * D, turn: 0 }],
+  [1100, { scaleX: 0.99, scaleY: 1.03, y: -22, rotate: 9, pitch: 13 * D, turn: 7 * D }],
+  [1240, { scaleX: 1, scaleY: 1, y: -8, rotate: 14, pitch: 12 * D, turn: 9 * D }],
+  [HOP_LAND_MS, { scaleX: 1.06, scaleY: 0.91, y: 2, rotate: 12, pitch: 9 * D, turn: 6 * D }],
+  [1420, { scaleX: 0.98, scaleY: 1.05, y: -16, rotate: 8, pitch: 9 * D, turn: 4 * D }],
+  [1500, { scaleX: 1, scaleY: 1.02, y: -18, rotate: 6, pitch: 7 * D, turn: 2 * D }],
+  [1700, { scaleX: 1.04, scaleY: 0.95, y: 1, rotate: 1, pitch: 4 * D, turn: 0 }],
+  [1780, { scaleX: 1, scaleY: 1.02, y: -7, rotate: 0, pitch: 2 * D }],
+  [1900, { scaleX: 1.02, scaleY: 0.97, y: 1, pitch: 0 }],
+  [2000, { scaleX: 1, scaleY: 1.01, y: -4 }],
+  [2080, { scaleX: 1, scaleY: 1, y: 0 }],
 ];
 
 const HOP: Move = {
   id: '80',
   name: 'Happy Hop',
-  desc: 'Eyes fold into happy ∩ arches, then it crouches and hops to the right, hops to the left and lands back in the middle',
-  duration: 2100,
+  desc: 'Eyes fold into happy ∩ arches, then it hops in place three times, leaning left, then right, then upright, and settles',
+  duration: 2200,
   keys: HOP_KEYS,
   exprs: [
     [40, 'arc', 22],
@@ -83,9 +89,9 @@ const SHRINK: Move = {
   keys: [
     [0, {}],
     [90, { scale: 1.03 }],
-    [330, { scale: 0.7, rotate: -22, turn: 18 * D, pitch: 12 * D, y: 4 }],
-    [900, { scale: 0.68, rotate: -26, turn: 22 * D, pitch: 14 * D }],
-    [1100, { scale: 0.7, rotate: -18, turn: 12 * D }],
+    [330, { scale: 0.7, rotate: -22, turn: 12 * D, pitch: 8 * D, y: 4 }],
+    [900, { scale: 0.68, rotate: -26, turn: 14 * D, pitch: 9 * D }],
+    [1100, { scale: 0.7, rotate: -18, turn: 8 * D }],
     [1300, { scale: 1.08, scaleX: 0.96, scaleY: 1.05, rotate: 4, turn: 0, pitch: 0, y: -4 }],
     [1420, { scale: 0.97, scaleX: 1.03, scaleY: 0.97, rotate: -1, y: 0 }],
     [1540, { scale: 1, scaleX: 1, scaleY: 1, rotate: 0 }],
@@ -103,13 +109,13 @@ const LOOK: Move = {
   duration: 3700,
   keys: [
     [0, {}],
-    [250, { turn: 24 * D, pitch: 18 * D, rotate: 4, x: 3 }],
+    [250, { turn: 16 * D, pitch: 10 * D, rotate: 4, x: 3 }],
     [800, {}],
     [1050, { turn: 0, pitch: 0, rotate: 0, x: 0 }],
     [1350, {}],
-    [1600, { turn: -24 * D, pitch: 16 * D, rotate: -4, x: -3 }],
+    [1600, { turn: -16 * D, pitch: 9 * D, rotate: -4, x: -3 }],
     [2150, {}],
-    [2400, { turn: -6 * D, pitch: -22 * D, rotate: 0, x: 0, y: 2 }],
+    [2400, { turn: -6 * D, pitch: -14 * D, rotate: 0, x: 0, y: 2 }],
     [2900, {}],
     [3150, { turn: 0, pitch: 0, y: 0 }],
   ],
@@ -120,12 +126,12 @@ const LOOK: Move = {
 const PEEK: Move = {
   id: '83',
   name: 'Peek Away',
-  desc: 'Turns so far up and right that its eyes nearly slip over the edge, then swings back to the front with happy ∩ eyes',
+  desc: 'Turns up and away to the right for a peek, then swings back to the front with happy ∩ eyes',
   duration: 2700,
   keys: [
     [0, {}],
-    [200, { turn: 12 * D, pitch: 10 * D }],
-    [600, { turn: 46 * D, pitch: 38 * D, rotate: 6, x: 2 }],
+    [200, { turn: 6 * D, pitch: 3 * D }],
+    [600, { turn: 18 * D, pitch: 10 * D, rotate: 6, x: 2 }],
     [1300, {}],
     [1550, { turn: 0, pitch: 4 * D, rotate: 0, x: 0, y: -6, scaleX: 0.97, scaleY: 1.04 }],
     [1700, { pitch: 0, y: 0, scaleX: 1.05, scaleY: 0.95 }],
@@ -262,23 +268,101 @@ function sweep(c: Point, r: number, from: number, to: number, steps: number): Po
   });
 }
 
-function arch(eye: Ring, gap: number): Ring {
+interface Capsule {
+  mid: Point;
+  heading: number;
+  bend: number;
+  length: number;
+  thick: number;
+}
+
+function archCapsule(eye: Ring, gap: number): Capsule {
   const [cx, cy] = centroid(eye);
   const { w, h } = bounds(eye);
   const width = Math.min(0.63 * (w + h), ARCH_GAP * gap);
   const t = 0.34 * width;
   const r = (width - t) / 2;
   const tall = r * (1 + Math.sin(ARCH_CURL)) + t;
-  const c: Point = [cx, cy - 0.08 * h + tall / 2 - r - t / 2];
-  const end = (a: number): Point => [c[0] + r * Math.cos(a), c[1] - r * Math.sin(a)];
-  const left = Math.PI + ARCH_CURL;
-  const right = -ARCH_CURL;
+  const bend = Math.PI + 2 * ARCH_CURL;
+  return {
+    mid: [cx, cy - 0.08 * h + tall / 2 - 2 * r - t / 2],
+    heading: 0,
+    bend,
+    length: r * bend,
+    thick: t,
+  };
+}
+
+function pillCapsule(eye: Ring): Capsule {
+  const [cx, cy] = centroid(eye);
+  let xx = 0;
+  let yy = 0;
+  let xy = 0;
+  for (const [x, y] of eye) {
+    xx += (x - cx) ** 2;
+    yy += (y - cy) ** 2;
+    xy += (x - cx) * (y - cy);
+  }
+  const axis = 0.5 * Math.atan2(2 * xy, xx - yy);
+  const heading = Math.sin(axis) < 0 ? axis + Math.PI : axis;
+  const along = eye.map(([x, y]) => (x - cx) * Math.cos(heading) + (y - cy) * Math.sin(heading));
+  const across = eye.map(([x, y]) => (y - cy) * Math.cos(heading) - (x - cx) * Math.sin(heading));
+  const thick = Math.max(...across) - Math.min(...across);
+  const full = Math.max(...along) - Math.min(...along);
+  return { mid: [cx, cy], heading, bend: 0, length: Math.max(full - thick, 0.01), thick };
+}
+
+function capsuleRing({ mid, heading, bend, length, thick }: Capsule): Ring {
+  const k = bend / length;
+  const at = (s: number): Point =>
+    Math.abs(k) < 1e-6
+      ? [mid[0] + s * Math.cos(heading), mid[1] + s * Math.sin(heading)]
+      : [
+          mid[0] + (Math.sin(heading + k * s) - Math.sin(heading)) / k,
+          mid[1] - (Math.cos(heading + k * s) - Math.cos(heading)) / k,
+        ];
+  const side = (s: number, d: number): Point => {
+    const p = at(s);
+    const a = heading + k * s + Math.PI / 2;
+    return [p[0] + d * Math.cos(a), p[1] + d * Math.sin(a)];
+  };
+  const cap = (s: number, from: number): Point[] => {
+    const p = at(s);
+    return Array.from({ length: CAP_STEPS + 1 }, (_, i) => {
+      const a = from - (Math.PI * i) / CAP_STEPS;
+      return [p[0] + (thick / 2) * Math.cos(a), p[1] + (thick / 2) * Math.sin(a)] as Point;
+    });
+  };
+  const half = length / 2;
+  const span = (from: number, to: number, d: number): Point[] =>
+    Array.from({ length: ARCH_STEPS + 1 }, (_, i) => side(from + ((to - from) * i) / ARCH_STEPS, d));
   return [
-    ...sweep(c, r + t / 2, left, right, ARCH_STEPS),
-    ...sweep(end(right), t / 2, right, right - Math.PI, CAP_STEPS),
-    ...sweep(c, r - t / 2, right, left, ARCH_STEPS),
-    ...sweep(end(left), t / 2, left + Math.PI, left, CAP_STEPS),
+    ...span(-half, half, thick / 2),
+    ...cap(half, heading + k * half + Math.PI / 2),
+    ...span(half, -half, -thick / 2),
+    ...cap(-half, heading - k * half - Math.PI / 2),
   ];
+}
+
+function arch(eye: Ring, gap: number): Ring {
+  return capsuleRing(archCapsule(eye, gap));
+}
+
+function folds(eye: Ring, gap: number, inward: number): Ring[] {
+  const from = pillCapsule(eye);
+  const to = archCapsule(eye, gap);
+  const end = inward > 0 ? { ...to, heading: 0 } : { ...to, heading: Math.PI, bend: -to.bend };
+  return Array.from({ length: FOLD_STEPS }, (_, i) => {
+    const u = (i + 1) / (FOLD_STEPS + 1);
+    const e = u * u * (3 - 2 * u);
+    return capsuleRing({
+      mid: [from.mid[0] + (end.mid[0] - from.mid[0]) * e, from.mid[1] + (end.mid[1] - from.mid[1]) * e],
+      heading: from.heading + (end.heading - from.heading) * e,
+      bend: end.bend * e,
+      length: from.length + (end.length - from.length) * e,
+      thick: from.thick + (end.thick - from.thick) * e,
+    });
+  });
 }
 
 function dot(eye: Ring): Ring {
@@ -289,10 +373,18 @@ function dot(eye: Ring): Ring {
   return sweep(c, r, 0, 2 * Math.PI, ARCH_STEPS * 2).slice(0, -1);
 }
 
-export function moveEyes(calm: EyePair): Record<'arc' | 'dot', EyePair> {
+export function moveEyes(calm: EyePair): Record<string, EyePair> {
   const [a, b] = calm.map(centroid) as [Point, Point];
   const gap = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const fit = (make: (eye: Ring) => Ring): EyePair =>
-    calm.map((eye) => normalizeRing(make(eye), eye.length, false)) as EyePair;
-  return { arc: fit((eye) => arch(eye, gap)), dot: fit(dot) };
+  const fit = (make: (eye: Ring, i: number) => Ring): EyePair =>
+    calm.map((eye, i) => normalizeRing(make(eye, i), eye.length, false)) as EyePair;
+  const inward = (i: number): number => ((i === 0) === a[0] <= b[0] ? 1 : -1);
+  const steps = calm.map((eye, i) => folds(eye, gap, inward(i)));
+  const fold = Array.from({ length: FOLD_STEPS }, (_, k) => fit((_eye, i) => steps[i]?.[k] as Ring));
+  return {
+    arc: fit((eye) => arch(eye, gap)),
+    dot: fit(dot),
+    ...Object.fromEntries(fold.map((pair, k) => [`fold${k}`, pair])),
+    ...Object.fromEntries(fold.map((_, k) => [`unfold${k}`, fold[FOLD_STEPS - 1 - k] as EyePair])),
+  };
 }

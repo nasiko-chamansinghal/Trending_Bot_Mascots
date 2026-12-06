@@ -22,6 +22,7 @@ import type { AnimSpec, EmotionGroup, EmotionRaw, Pose, PoseSpec, SequenceSpec }
 const EXPR = RINGS.EXPRESSIONS;
 const TAU = Math.PI * 2;
 const FALLBACK_ID = '02';
+const TEMPO = 0.8;
 
 const DEFAULT_BODY = {
   x: 0,
@@ -420,6 +421,9 @@ export class EmotionEngine {
   private lastActivity: number;
   private idle: IdleConfig | null;
   private dt = 0;
+  private realDt = 0;
+  private clock = performance.now();
+  private clockReal = this.clock;
 
   constructor(target: string | HTMLElement, opts: EngineOptions = {}) {
     const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
@@ -500,7 +504,8 @@ export class EmotionEngine {
       def = config.get(this.fallbackId);
       if (!def) return false;
     }
-    const now = performance.now();
+    const real = performance.now();
+    const now = this.engineTime(real);
     const prevId = this.def ? this.def.id : null;
     this.prevPose = this.lastPose ? clonePose(this.lastPose) : null;
     this.inertia.begin(this.lastPose);
@@ -522,7 +527,7 @@ export class EmotionEngine {
           done: false,
         }
       : null;
-    if (!o.auto) this.lastActivity = now;
+    if (!o.auto) this.lastActivity = real;
 
     this.poolPos = 0;
     this.setExpr(def.pool[0] as number, def.poolSpeed >= 10 ? 10 : 8);
@@ -613,7 +618,9 @@ export class EmotionEngine {
     const from = this.lastPose;
     this.theme = makeTheme(body, eyes);
     this.themeFade =
-      !instant && from ? { at: performance.now(), body: from.body.color, eyes: from.left.color } : null;
+      !instant && from
+        ? { at: this.engineTime(performance.now()), body: from.body.color, eyes: from.left.color }
+        : null;
     if (!this.active) this.renderStatic();
     return this;
   }
@@ -631,8 +638,14 @@ export class EmotionEngine {
   }
 
   bounce(): this {
-    if (this.bounceAt < 0) this.bounceAt = performance.now();
+    if (this.bounceAt < 0) this.bounceAt = this.engineTime(performance.now());
     return this;
+  }
+
+  private engineTime(real: number): number {
+    this.clock += Math.max(0, real - this.clockReal) * TEMPO;
+    this.clockReal = real;
+    return this.clock;
   }
 
   private setExpr(idx: number, speed?: number): void {
@@ -704,10 +717,12 @@ export class EmotionEngine {
     this.ball.destroy();
   }
 
-  tick(now: number): void {
-    this.dt = this.lastTick ? clamp((now - this.lastTick) / 1000, 0.001, 0.05) : 1 / 60;
-    this.lastTick = now;
-    if (this.idle && !this.isTouring) this.checkIdle(now);
+  tick(real: number): void {
+    this.realDt = this.lastTick ? clamp((real - this.lastTick) / 1000, 0.001, 0.05) : 1 / 60;
+    this.dt = this.realDt * TEMPO;
+    this.lastTick = real;
+    if (this.idle && !this.isTouring) this.checkIdle(real);
+    const now = this.engineTime(real);
     const pose = this.compose(now, 0);
     this.inertia.apply(pose, now);
     this.ball.applyPose(pose);
@@ -828,7 +843,7 @@ export class EmotionEngine {
     pose.left.ring = this.ringCur[0];
     pose.right.ring = this.ringCur[1];
 
-    const k = 1 - Math.exp(-5.66 * dt);
+    const k = 1 - Math.exp(-5.66 * this.realDt);
     const gx = def.gaze !== false ? this.gaze.tx : 0;
     const gy = def.gaze !== false ? this.gaze.ty : 0;
     this.gaze.x += (gx - this.gaze.x) * k;

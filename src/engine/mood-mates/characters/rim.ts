@@ -224,6 +224,7 @@ export interface RimCharacter {
   fear?: EyeGrow;
   clips?: Record<string, ClipDef>;
   headFollow?: HeadFollow;
+  eye?: number;
 }
 
 export function rimCharacter(o: RimCharacter): CharacterRaw {
@@ -236,7 +237,7 @@ export function rimCharacter(o: RimCharacter): CharacterRaw {
     body: { type: 'outline', vertices: solidRestOutline(o.spec), radius: 0.5, arcSteps: 2, edgeStep: 6 },
     solid: o.spec,
     material: 'flat',
-    face: { x: 0, y: 0, sx: 1, sy: 1, eye: 1, contain: 0 },
+    face: { x: 0, y: 0, sx: 1, sy: 1, eye: o.eye ?? 1, contain: 0 },
     palette: o.palette,
     eyeShapes: {},
     eyeRings: { ...moveEyes(o.rings.calm as EyePair), ...o.rings },
