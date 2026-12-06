@@ -1221,7 +1221,8 @@ export class EmotionEngine {
 
     const follow = this.character.headFollow;
     if (follow) {
-      this.followMix += ((this.clip ? 0 : 1) - this.followMix) * (1 - Math.exp(-dt / FOLLOW_EASE));
+      const authored = this.clip || (def.raw.bare === true && this.seq && !this.seq.done);
+      this.followMix += ((authored ? 0 : 1) - this.followMix) * (1 - Math.exp(-dt / FOLLOW_EASE));
       applyHeadFollow(pose, this.restEyes, follow, this.followMix);
     }
 
