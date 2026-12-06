@@ -29,11 +29,7 @@ const SCALED = new Set(['x', 'y', 'lookX', 'lookY']);
 
 const AURA: Record<string, string> = {
   '10': 'rainbow',
-  '19': 'halo',
-  '31': 'waves',
   '35': 'waves',
-  '37': 'halo',
-  '39': 'swirl',
   '40': 'scan',
 };
 
