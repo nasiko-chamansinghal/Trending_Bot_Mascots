@@ -36,7 +36,7 @@ export const EMOTION_SEED: EmotionRaw[] = [
     id: '10',
     name: 'Happy',
     group: 'emotion',
-    desc: 'Smiling eyes with a wide grin, body bouncing lightly; an occasional sparkling spin',
+    desc: 'Eyes fold into happy ∩ arches while it bounces in place with a little squash on every landing',
   },
   {
     id: '11',
@@ -48,13 +48,13 @@ export const EMOTION_SEED: EmotionRaw[] = [
     id: '12',
     name: 'Down',
     group: 'emotion',
-    desc: 'Drowsy eyes rotate slowly, sinking with a downcast gaze, mouth turned down',
+    desc: 'Eyes shrink and droop low as the body sinks and sags, swaying slowly, the colour drained',
   },
   {
     id: '13',
     name: 'Surprised',
     group: 'emotion',
-    desc: 'Eyes pop wide in an instant then steady, brows shooting up, mouth an open O',
+    desc: 'Eyes stretch tall in an instant with a little jolt, then hold wide with quick blinks',
   },
   {
     id: '14',
@@ -103,7 +103,7 @@ export const EMOTION_SEED: EmotionRaw[] = [
     id: '34',
     name: 'Error',
     group: 'agent',
-    desc: 'Wide eyes as the face flashes twice and settles on alarm color, brows knotted',
+    desc: 'Wide alarmed eyes as the body flashes to alarm colour and shakes no, then holds the colour with a nervous tremble',
   },
   {
     id: '35',
@@ -121,7 +121,7 @@ export const EMOTION_SEED: EmotionRaw[] = [
     id: '39',
     name: 'Replying',
     group: 'agent',
-    desc: 'Reading eyes rotate while the mouth opens and closes in time with the output',
+    desc: 'Eyes pulse in a talking rhythm with a light bob, like words coming out one after another',
   },
   {
     id: '40',
