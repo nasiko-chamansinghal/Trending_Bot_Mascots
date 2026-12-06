@@ -73,5 +73,6 @@ export const bunni = rimCharacter({
     '#FFB0E6',
   ),
   rings: FACE,
+  eye: 1.12,
   fear: [1.1, 1.1],
 });

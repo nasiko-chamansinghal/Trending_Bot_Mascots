@@ -71,5 +71,6 @@ export const puffy = rimCharacter({
     '#9FCBEA',
   ),
   rings: FACE,
+  eye: 1.12,
   fear: [1.1, 1.1],
 });

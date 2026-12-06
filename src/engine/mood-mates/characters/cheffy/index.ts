@@ -77,5 +77,6 @@ export const cheffy = rimCharacter({
     '#8FDDD2',
   ),
   rings: FACE,
+  eye: 1.12,
   fear: [1.1, 1.1],
 });
