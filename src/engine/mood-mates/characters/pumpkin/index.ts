@@ -9,7 +9,6 @@ import { PUMPKIN_RINGS } from './eyes';
 import { PUMPKIN_PALETTE } from './palette';
 import { PUMPKIN_SHOW } from './show';
 import { PUMPKIN_SPEC } from './spec';
-import { PUMPKIN_GROUPS, PUMPKIN_HAPPY } from './states';
 
 export const pumpkin: CharacterRaw = {
   id: 'pumpkin',
@@ -30,8 +29,8 @@ export const pumpkin: CharacterRaw = {
   gazeRange: [24 * GROK_MOTION, 15 * GROK_MOTION],
   headFollow: headFollowFor(PUMPKIN_SPEC.scale),
   emotions: { ...PUMPKIN_GROK_EMOTIONS, ...fxEmotions(PUMPKIN_SLOTS) },
-  extraEmotions: [...PUMPKIN_SHOW, ...PUMPKIN_HAPPY, ...microMoves({ calm: 'pill', arc: 'arc', dot: 'dot' })],
-  emotionGroups: [...PUMPKIN_GROUPS, MOVES_GROUP],
+  extraEmotions: [...PUMPKIN_SHOW, ...microMoves({ calm: 'pill', arc: 'arc', dot: 'dot' })],
+  emotionGroups: [{ key: 'pumpkin', name: 'Pumpy Video' }, MOVES_GROUP],
   clips: { boop, heartEyes, wink, jelly, pirouette, giggle, happyHop, joyFoldBoing },
   signatureClips: ['boop', 'heartEyes', 'wink', 'jelly', 'pirouette', 'giggle', 'happyHop', 'joyFoldBoing'],
 };
