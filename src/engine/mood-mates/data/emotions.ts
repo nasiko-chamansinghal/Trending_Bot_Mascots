@@ -33,24 +33,6 @@ export const EMOTION_SEED: EmotionRaw[] = [
     desc: 'Wide, calm and scanning eye shapes rotate quickly, head tilted, mouth a small o',
   },
   {
-    id: '04',
-    name: 'Spacing Out',
-    group: 'life',
-    desc: 'Half-closed eyes rotate slowly, each wandering its own way, mouth a tiny dot; a bounce now and then',
-  },
-  {
-    id: '06',
-    name: 'Dormant',
-    group: 'life',
-    desc: 'Drowsy eyes at half openness, nearly still, only the faintest breathing',
-  },
-  {
-    id: '07',
-    name: 'Shake Awake',
-    group: 'life',
-    desc: 'The whole body trembles as the eyes stagger open, then settles into idle',
-  },
-  {
     id: '10',
     name: 'Happy',
     group: 'emotion',
@@ -87,36 +69,6 @@ export const EMOTION_SEED: EmotionRaw[] = [
     desc: 'Heavy eyelids at half openness with drowsy eyes, gaze sinking low',
   },
   {
-    id: '16',
-    name: 'Focused',
-    group: 'emotion',
-    desc: 'Focused eye shapes rotate, eyes converge slightly, body almost motionless',
-  },
-  {
-    id: '17',
-    name: 'Panicked',
-    group: 'emotion',
-    desc: 'Wide eyes rotate at high frequency, gaze darting about, mouth a wobble, the whole body quivering',
-  },
-  {
-    id: '18',
-    name: 'Resigned',
-    group: 'emotion',
-    desc: 'Sidelong eyes, head cocked, both eyes rolling up and away, mouth a flat line',
-  },
-  {
-    id: '19',
-    name: 'Satisfied',
-    group: 'emotion',
-    desc: 'Gazing straight ahead while the eyes nod up and down in steady approval',
-  },
-  {
-    id: '20',
-    name: 'Confused',
-    group: 'emotion',
-    desc: 'Mismatched eye sizes and sidelong shapes, the two gazes never quite aligning',
-  },
-  {
     id: '21',
     name: 'Angry',
     group: 'emotion',
@@ -134,12 +86,6 @@ export const EMOTION_SEED: EmotionRaw[] = [
     group: 'agent',
     effect: 'think',
     desc: 'It glances up and away as the body gives way to three dots that hop one after another',
-  },
-  {
-    id: '31',
-    name: 'Receiving',
-    group: 'agent',
-    desc: 'A quick blink and slight enlargement, like a nod of acknowledgement',
   },
   {
     id: '32',
@@ -166,18 +112,6 @@ export const EMOTION_SEED: EmotionRaw[] = [
     desc: 'Listening eyes rotate while the gaze sweeps gently up and down',
   },
   {
-    id: '36',
-    name: 'Loading',
-    group: 'agent',
-    desc: 'Eyes blink in alternation, like a signal hopping between two endpoints',
-  },
-  {
-    id: '37',
-    name: 'Recalling',
-    group: 'agent',
-    desc: 'Listening eyes rotate slowly as the gaze drifts upward, leafing through memory',
-  },
-  {
     id: '38',
     name: 'Refusing',
     group: 'agent',
@@ -196,12 +130,6 @@ export const EMOTION_SEED: EmotionRaw[] = [
     desc: 'Reading eye shapes rotate at high speed while the gaze sweeps rapidly side to side',
   },
   {
-    id: '41',
-    name: 'Powering Off',
-    group: 'agent',
-    desc: 'Closing eyes shrink to half-closed and quietly freeze',
-  },
-  {
     id: '61',
     name: 'Alert',
     group: 'custom',
@@ -216,25 +144,11 @@ export const EMOTION_SEED: EmotionRaw[] = [
     desc: 'A blue badge pops at the top right and the eyes look away from it',
   },
   {
-    id: '63',
-    name: 'Comet',
-    group: 'custom',
-    effect: 'comet',
-    desc: 'Two glowing comets with fading tails circle the body while it bobs happily',
-  },
-  {
     id: '64',
     name: 'Burst',
     group: 'custom',
     effect: 'burst',
     desc: 'A shock ring and coloured sparks fly outward while the body pulses',
-  },
-  {
-    id: '65',
-    name: 'Orbit',
-    group: 'custom',
-    effect: 'orbit',
-    desc: 'The body spins two full turns while six rainbow arcs circle it',
   },
   {
     id: '67',
@@ -256,19 +170,5 @@ export const EMOTION_SEED: EmotionRaw[] = [
     group: 'custom',
     effect: 'love',
     desc: 'A heartbeat squash and stretch while pink hearts float up and fade',
-  },
-  {
-    id: '70',
-    name: 'Power Surge',
-    group: 'custom',
-    effect: 'power',
-    desc: 'The body shakes hard with narrowed eyes while electric arcs flicker around it',
-  },
-  {
-    id: '71',
-    name: 'Vortex Warp',
-    group: 'custom',
-    effect: 'vortex',
-    desc: 'The body spins and pulses while its eyes swirl and three rings revolve around it',
   },
 ];

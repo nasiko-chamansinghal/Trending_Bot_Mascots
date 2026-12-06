@@ -120,27 +120,12 @@ export function fxEmotions(s: EyeSlots, grow: EyeGrow = FEAR_GROW): Record<strin
       body: { rotate: 2 },
       anims: [{ target: 'eyes', prop: 'lookX', type: 'sine', amp: 4, period: 2200 }],
     }),
-    '63': emotion({
-      gaze: false,
-      pool: [s.calm],
-      blinkMs: null,
-      anims: [
-        { target: 'body', prop: 'scale', type: 'dip', amp: -0.87, period: 2400 },
-        { target: 'eyes', prop: 'open', type: 'dip', amp: -1, period: 2400 },
-      ],
-    }),
     '64': emotion({
       transition: 200,
       pool: [s.wide, s.happy],
       poolMs: [1200, 1800],
       body: { scale: 1.02 },
       anims: [{ target: 'body', prop: 'scale', type: 'pulse', amp: 0.08, period: 2600 }],
-    }),
-    '65': emotion({
-      gaze: false,
-      pool: [s.wide],
-      blinkMs: null,
-      anims: [{ target: 'body', prop: 'rotate', type: 'turns', amp: 720, period: 3400, speed: 1700 }],
     }),
     '67': emotion({
       transition: 300,
@@ -170,31 +155,6 @@ export function fxEmotions(s: EyeSlots, grow: EyeGrow = FEAR_GROW): Record<strin
       anims: [
         { target: 'body', prop: 'scaleX', type: 'pulse', amp: 0.08, period: 524 },
         { target: 'body', prop: 'scaleY', type: 'pulse', amp: -0.06, period: 524 },
-      ],
-    }),
-    '70': emotion({
-      transition: 300,
-      gaze: false,
-      pool: [s.squint],
-      blinkMs: null,
-      body: { y: -5 },
-      eyes: { both: { rotate: -12 } },
-      anims: [
-        { target: 'body', prop: 'x', type: 'sine', amp: 1.8, period: 140 },
-        { target: 'body', prop: 'y', type: 'sine', amp: 1.8, period: 209, phase: Math.PI / 2 },
-      ],
-    }),
-    '71': emotion({
-      transition: 300,
-      gaze: false,
-      pool: [s.wide],
-      blinkMs: null,
-      body: { scale: 0.85 },
-      anims: [
-        { target: 'body', prop: 'rotate', type: 'spin', amp: 229 },
-        { target: 'body', prop: 'scale', type: 'sine', amp: 0.15, period: 1571 },
-        { target: 'eyes', prop: 'lookX', type: 'sine', amp: 7, period: 2094 },
-        { target: 'eyes', prop: 'lookY', type: 'sine', amp: 5, period: 2094, phase: Math.PI / 2 },
       ],
     }),
   };

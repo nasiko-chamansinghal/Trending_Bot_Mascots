@@ -1,4 +1,4 @@
-import { lerp, lerpColor } from '../../../shared/math';
+import { lerpColor } from '../../../shared/math';
 import { type LoopPose, loopEmotion } from '../../loop';
 import { easeOutBack, frac, smooth, span } from '../../motion';
 import type { EmotionGroup, EmotionRaw, PropDef } from '../../types';
@@ -16,9 +16,6 @@ export const STATE_PROPS: PropDef[] = [
   { id: 'dB', kind: 'box', color: '#8F9A8C', radius: 0.5 },
   { id: 'dC', kind: 'box', color: '#8F9A8C', radius: 0.5 },
   { id: 'bubble', kind: 'bubble', color: 'body', dotColor: 'eye' },
-  { id: 'zA', kind: 'glyph', text: 'Z', color: 'eye' },
-  { id: 'zB', kind: 'glyph', text: 'Z', color: 'eye' },
-  { id: 'zC', kind: 'glyph', text: 'Z', color: 'eye' },
 ];
 
 function hop(t: number, period: number, height: number) {
@@ -65,24 +62,6 @@ function colourCycleExpr(t: number): string {
   if (second && u >= 0.53 && u < 0.58) return 'closed';
   if (second && u >= 0.58 && u < 0.63) return 'squash';
   return 'calm';
-}
-
-const GLARE_MS = 2600;
-
-function glare(t: number): LoopPose {
-  const breath = Math.sin((2 * Math.PI * t) / GLARE_MS);
-  return {
-    body: { color: '@base', scaleY: 1 + 0.008 * breath, scaleX: 1 - 0.005 * breath },
-    eyes: { both: { color: EYE } },
-  };
-}
-
-function glareExpr(t: number): string {
-  if (t < 260) return 'angry2';
-  if (t >= 1600 && t < 1640) return 'lidDrop';
-  if (t >= 1640 && t < 1690) return 'closed';
-  if (t >= 1690 && t < 1740) return 'squash';
-  return 'angry';
 }
 
 const PUSH_MS = 1400;
@@ -167,54 +146,6 @@ function typingExpr(t: number): string {
   return 'calm';
 }
 
-const HOP_MS = 1300;
-
-function hopper(t: number): LoopPose {
-  const active = t < 800;
-  const h = active ? hop(t, 400, 24) : { y: 0, sx: 1, sy: 1, air: 0, phase: 0 };
-  return {
-    body: { color: '@base', scale: HOP_SCALE, y: FEET * (1 - HOP_SCALE) + h.y, scaleX: h.sx, scaleY: h.sy },
-    eyes: { both: { color: EYE } },
-  };
-}
-
-function hopperExpr(t: number): string {
-  if (t >= 800) return t < 950 ? 'hopLand' : 'calm';
-  const u = frac(t / 400);
-  if (u < 0.14) return 'cosyLand';
-  if (u < 0.6) return 'cosyJump';
-  return 'hopLand';
-}
-
-const SLEEP_MS = 1200;
-const SLEEP_SCALE = 0.84;
-
-function sleeper(t: number): LoopPose {
-  const breath = (1 - Math.cos((2 * Math.PI * t) / SLEEP_MS)) / 2;
-  const props: Record<string, number> = {};
-  ['zA', 'zB', 'zC'].forEach((id, i) => {
-    const u = frac(t / SLEEP_MS - i / 3);
-    props[`${id}X`] = lerp(184, 216, u);
-    props[`${id}Y`] = lerp(52, 16, u);
-    props[`${id}S`] = lerp(10, 25, smooth(u));
-    props[`${id}A`] = lerp(-12, 6, u);
-    props[`${id}O`] = smooth(span(u, 0, 0.12)) * (1 - smooth(span(u, 0.62, 1)));
-  });
-  return {
-    body: {
-      color: '@base',
-      scale: SLEEP_SCALE,
-      x: -10,
-      y: FEET * (1 - SLEEP_SCALE) + 2,
-      rotate: -4,
-      scaleX: 1.02 + 0.012 * breath,
-      scaleY: 0.975 - 0.02 * breath,
-    },
-    eyes: { both: { color: EYE } },
-    props,
-  };
-}
-
 export const STAMPY_STATES: EmotionRaw[] = [
   loopEmotion(
     {
@@ -233,14 +164,6 @@ export const STAMPY_STATES: EmotionRaw[] = [
   ),
   loopEmotion(
     {
-      id: '51',
-      name: 'Glare',
-      desc: 'Lids slam into a deep V glare and hold it, with one slow menacing blink',
-    },
-    { duration: GLARE_MS, poster: 900, expr: 'angry', pose: glare, exprAt: glareExpr, exprSpeed: 30 },
-  ),
-  loopEmotion(
-    {
       id: '52',
       name: 'Pusher',
       desc: 'Leans in with a lopsided glare and shoves a box along, kicking up little dust puffs',
@@ -254,21 +177,5 @@ export const STAMPY_STATES: EmotionRaw[] = [
       desc: 'A speech bubble pops up with three bouncing dots while the eyes glance up at it',
     },
     { duration: TYPE_MS, poster: 1500, expr: 'calm', pose: typing, exprAt: typingExpr, exprSpeed: 10 },
-  ),
-  loopEmotion(
-    {
-      id: '54',
-      name: 'Hopper',
-      desc: 'Two quick hops with cosy squinting eyes that squash on every landing, then a little rest',
-    },
-    { duration: HOP_MS, poster: 120, expr: 'cosyJump', pose: hopper, exprAt: hopperExpr, exprSpeed: 26 },
-  ),
-  loopEmotion(
-    {
-      id: '55',
-      name: 'Sleeper',
-      desc: 'Dash eyes closed, a slow squashy breath and Zs that climb up and fade one after another',
-    },
-    { duration: SLEEP_MS, poster: 600, expr: 'closed2', pose: sleeper },
   ),
 ];

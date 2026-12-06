@@ -31,19 +31,19 @@ const STATES = [
   ['Resting, nothing happening', 'Idle'],
   ['User is typing or speaking', 'Listening'],
   ['Request sent, waiting', 'Thinking'],
-  ['Long task in progress', 'Loading'],
+  ['Long task in progress', 'Busy'],
   ['Searching or fetching', 'Searching'],
   ['Answer streaming in', 'Replying'],
   ['Success, task finished', 'Done'],
   ['Positive result', 'Happy'],
   ['Error or failed request', 'Error'],
-  ['Unclear input', 'Confused'],
+  ['Unclear input', 'Puzzled'],
   ['Declined or not allowed', 'Refusing'],
   ['New message or notification', 'Notification'],
   ['Inactive for a long time', 'Sleeping'],
 ];
 // Emotions offered to an AI in the suggested system prompt.
-const PROMPT_EMOTIONS = ['Idle', 'Happy', 'Thinking', 'Confused', 'Surprised', 'Down', 'Done', 'Error', 'Refusing', 'Love Strike'];
+const PROMPT_EMOTIONS = ['Idle', 'Happy', 'Thinking', 'Puzzled', 'Surprised', 'Down', 'Done', 'Error', 'Refusing', 'Love Strike'];
 const EXAMPLE_CHARACTER = 'ghosty';
 
 async function engineData() {
@@ -149,7 +149,7 @@ function fill(template, data) {
     IDLE_ID: id('Idle'),
     HAPPY_ID: id('Happy'),
     THINKING_ID: id('Thinking'),
-    LOADING_ID: id('Loading'),
+    LOADING_ID: id('Busy'),
     DONE_ID: id('Done'),
     ERROR_ID: id('Error'),
     STATE_TABLE: [

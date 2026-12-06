@@ -144,15 +144,6 @@ export const PUMPKIN_SHOW: EmotionRaw[] = [
   ),
   replay(
     {
-      id: '45',
-      name: 'Big Stretch',
-      desc: 'Stretches up to its tallest, head tipped far back, then sinks back down',
-    },
-    182,
-    [{ from: 182, to: 200 }, { from: 200, to: 182 }, { hold: 300 }],
-  ),
-  replay(
-    {
       id: '46',
       name: 'Jump Spin',
       desc: 'Crouches and turns away, leaps and spins a full turn with its eyes sweeping round the back, lands with a squash and settles',
