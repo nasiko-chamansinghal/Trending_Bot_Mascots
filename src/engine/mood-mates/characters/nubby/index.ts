@@ -1,5 +1,6 @@
 import type { CharacterRaw } from '../../types';
 import { BLOCK_SLOTS, fxEmotions } from '../fx-emotions';
+import { MOVES_GROUP, microMoves } from '../moves';
 import { marbleEyes, peekabooPop } from './clips';
 import { NUBBY_BASE_ANIMS, NUBBY_EMOTIONS } from './emotions';
 import { NUBBY_EYE_SHAPES } from './eyes';
@@ -27,8 +28,11 @@ export const nubby: CharacterRaw = {
   fxSkin: 'blockpop',
   zzz: { glyph: 'Z', italic: false, weight: '800', size: 1.9, opacity: 1 },
   props: VIDEO_PROPS,
-  extraEmotions: VIDEO_EMOTIONS,
-  emotionGroups: VIDEO_GROUPS,
+  extraEmotions: [
+    ...VIDEO_EMOTIONS,
+    ...microMoves({ calm: 'calm', arc: 'cosyJump', dot: 'squash', flat: true }),
+  ],
+  emotionGroups: [...VIDEO_GROUPS, MOVES_GROUP],
   baseAnims: NUBBY_BASE_ANIMS,
   emotions: { ...NUBBY_EMOTIONS, ...fxEmotions(BLOCK_SLOTS, [1.15, 1.65]) },
   clips: { peekabooPop, marbleEyes },

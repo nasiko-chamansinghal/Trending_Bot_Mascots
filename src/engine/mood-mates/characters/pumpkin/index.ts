@@ -2,6 +2,7 @@ import { headFollowFor } from '../../headfollow';
 import { solidRestOutline } from '../../solid/render';
 import type { CharacterRaw } from '../../types';
 import { fxEmotions, PUMPKIN_SLOTS } from '../fx-emotions';
+import { MOVES_GROUP, microMoves } from '../moves';
 import { boop, giggle, happyHop, heartEyes, jelly, joyFoldBoing, pirouette, wink } from './clips';
 import { GROK_MOTION, PUMPKIN_GROK_EMOTIONS } from './emotions';
 import { PUMPKIN_RINGS } from './eyes';
@@ -29,8 +30,8 @@ export const pumpkin: CharacterRaw = {
   gazeRange: [24 * GROK_MOTION, 15 * GROK_MOTION],
   headFollow: headFollowFor(PUMPKIN_SPEC.scale),
   emotions: { ...PUMPKIN_GROK_EMOTIONS, ...fxEmotions(PUMPKIN_SLOTS) },
-  extraEmotions: [...PUMPKIN_SHOW, ...PUMPKIN_HAPPY],
-  emotionGroups: PUMPKIN_GROUPS,
+  extraEmotions: [...PUMPKIN_SHOW, ...PUMPKIN_HAPPY, ...microMoves({ calm: 'pill', arc: 'arc', dot: 'dot' })],
+  emotionGroups: [...PUMPKIN_GROUPS, MOVES_GROUP],
   clips: { boop, heartEyes, wink, jelly, pirouette, giggle, happyHop, joyFoldBoing },
   signatureClips: ['boop', 'heartEyes', 'wink', 'jelly', 'pirouette', 'giggle', 'happyHop', 'joyFoldBoing'],
 };

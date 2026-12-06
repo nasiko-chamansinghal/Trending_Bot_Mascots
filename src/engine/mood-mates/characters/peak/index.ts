@@ -1,6 +1,8 @@
+import type { EyePair } from '../../geometry';
 import { solidRestOutline } from '../../solid/render';
 import type { AnimSpec, CharacterRaw } from '../../types';
 import { type EyeSlots, fxEmotions } from '../fx-emotions';
+import { MOVES_GROUP, microMoves, moveEyes } from '../moves';
 import { grokEmotions } from '../pumpkin/emotions';
 import { rumble, survey, wring } from './clips';
 import { PEAK_MOTION, PEAK_RINGS } from './eyes';
@@ -34,7 +36,7 @@ export const peak: CharacterRaw = {
   face: { x: 0, y: 0, sx: 1, sy: 1, eye: 1, contain: 0 },
   palette: PEAK_PALETTE,
   eyeShapes: {},
-  eyeRings: PEAK_RINGS,
+  eyeRings: { ...moveEyes(PEAK_RINGS.calm as EyePair), ...PEAK_RINGS },
   blink: [],
   blinkStyle: 'open',
   poseDefaults: { body: { turn: 0, pitch: 0 } },
@@ -44,4 +46,6 @@ export const peak: CharacterRaw = {
   clips: { rumble, survey, wring },
   signatureClips: ['rumble', 'survey', 'wring'],
   emotions: { ...GROK, '02': { ...GROK['02'], pool: ['calm'] }, ...fxEmotions(PEAK_SLOTS) },
+  extraEmotions: microMoves({ calm: 'calm', arc: 'arc', dot: 'dot' }),
+  emotionGroups: [MOVES_GROUP],
 };

@@ -8,6 +8,7 @@ import type { AnimSpec, CharacterRaw, ClipDef, MouthShape, Palette } from '../ty
 import { centroid } from '../util';
 import { type EyeGrow, type EyeSlots, fxEmotions } from './fx-emotions';
 import { grokPairPlacer, normalizeRing } from './grok-rings';
+import { MOVES_GROUP, microMoves, moveEyes } from './moves';
 import { grokEmotions } from './pumpkin/emotions';
 
 const RIM_POINTS = 1440;
@@ -238,7 +239,7 @@ export function rimCharacter(o: RimCharacter): CharacterRaw {
     face: { x: 0, y: 0, sx: 1, sy: 1, eye: 1, contain: 0 },
     palette: o.palette,
     eyeShapes: {},
-    eyeRings: o.rings,
+    eyeRings: { ...moveEyes(o.rings.calm as EyePair), ...o.rings },
     mouths: o.mouths,
     blink: [],
     blinkStyle: 'open',
@@ -250,6 +251,8 @@ export function rimCharacter(o: RimCharacter): CharacterRaw {
     clips: o.clips,
     signatureClips: Object.keys(o.clips ?? {}),
     emotions: { ...grok, '02': { ...grok['02'], pool: ['calm'] }, ...fxEmotions(SLOTS, o.fear) },
+    extraEmotions: microMoves({ calm: 'calm', arc: 'arc', dot: 'dot' }),
+    emotionGroups: [MOVES_GROUP],
   };
 }
 

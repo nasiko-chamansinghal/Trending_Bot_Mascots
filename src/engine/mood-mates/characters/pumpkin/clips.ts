@@ -1,6 +1,7 @@
 import { clamp01 } from '../../motion';
 import type { ClipDef, ClipFrame } from '../../types';
-import { type BodyKey, type Key, monotone, track } from './curve';
+import { HOP_KEYS, HOP_LAND_MS } from '../moves';
+import { type Key, monotone, track } from './curve';
 import { FOLD_MS, UNFOLD_MS } from './eyes';
 import { TRACE_SPEED } from './speeds';
 
@@ -53,39 +54,8 @@ export const joyFoldBoing: ClipDef = {
   ],
 };
 
-const D = Math.PI / 180;
-
-const HOP_SPEED = 0.92;
-
-function leap(at: number, side: 1 | -1): BodyKey[] {
-  const m = (v: number): number => v * side;
-  return [
-    [at, { scaleX: 1.03, scaleY: 1.04, y: -2, x: 0 }],
-    [at + 45, { scaleX: 0.985, scaleY: 1.09, y: -10, pitch: 7 * D, rotate: m(-4), turn: 0, x: m(-2) }],
-    [at + 145, { scaleX: 1, scaleY: 1.06, y: -18, pitch: 17 * D, rotate: m(-8), turn: m(-2 * D), x: m(-5) }],
-    [at + 265, { scaleY: 1, y: -16, pitch: 27 * D, rotate: m(-12), turn: m(-6 * D), x: m(-8) }],
-    [at + 385, { y: -8 }],
-    [at + 505, { y: 0, scaleX: 1, scaleY: 1, x: m(-7) }],
-  ];
-}
-
-const HOP_KEYS: BodyKey[] = [
-  [0, {}],
-  [110, { scaleX: 1.097, scaleY: 0.943 }],
-  [170, { scaleX: 1.1, scaleY: 0.94 }],
-  ...leap(215, 1),
-  [790, { scaleX: 1.1, scaleY: 0.92, y: 0, x: -2, rotate: 0, turn: 0, pitch: 8 * D }],
-  ...leap(830, -1),
-  [1385, { scaleX: 1.1, scaleY: 0.94, pitch: 28 * D }],
-  [1435, { scaleX: 1.03, scaleY: 1.02, y: -6 }],
-  [1485, { y: -8, pitch: 20 * D, rotate: 8, turn: 4 * D, x: 5 }],
-  [1585, { y: -3, scaleX: 1, scaleY: 1, pitch: 8 * D, rotate: 3, turn: 1 * D, x: 2 }],
-  [1685, { x: 0, y: 0, pitch: 0, rotate: 0, turn: 0 }],
-];
-
-const HOP_LAND = 1335 * HOP_SPEED;
-const HOP_MS = Math.round(1820 * HOP_SPEED);
-const HOPS = track([...HOP_KEYS.map(([at, b]) => [at * HOP_SPEED, b] as BodyKey), [HOP_MS, {}]]);
+const HOP_MS = 1800;
+const HOPS = track([...HOP_KEYS, [HOP_MS, {}]]);
 
 export const happyHop: ClipDef = {
   duration: HOP_MS,
@@ -104,8 +74,8 @@ export const happyHop: ClipDef = {
   expr: [
     ...FOLD_MS.map((ms, i) => ({ at: ms, expr: `fold${i}`, speed: TRACE_SPEED })),
     { at: 260, expr: 'arc', speed: TRACE_SPEED },
-    ...UNFOLD_MS.map((ms, i) => ({ at: HOP_LAND + 100 + ms, expr: `unfold${i}`, speed: TRACE_SPEED })),
-    { at: HOP_LAND + 100 + 270, expr: 'pill', speed: TRACE_SPEED },
+    ...UNFOLD_MS.map((ms, i) => ({ at: HOP_LAND_MS + 100 + ms, expr: `unfold${i}`, speed: TRACE_SPEED })),
+    { at: HOP_LAND_MS + 100 + 270, expr: 'pill', speed: TRACE_SPEED },
   ],
 };
 
