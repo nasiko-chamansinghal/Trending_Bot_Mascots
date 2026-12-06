@@ -89,8 +89,12 @@ function port(e: BallEmotion, motion: number): Record<string, unknown> {
   return out;
 }
 
+const ARCH_POOL: Record<string, Record<string, unknown>> = {
+  '10': { pool: ['arc'], blinkMs: null },
+};
+
 export function grokEmotions(motion: number): Record<string, Record<string, unknown>> {
-  return Object.fromEntries(EMOTION_SEED.map((e) => [e.id, port(e, motion)]));
+  return Object.fromEntries(EMOTION_SEED.map((e) => [e.id, { ...port(e, motion), ...ARCH_POOL[e.id] }]));
 }
 
 export const PUMPKIN_GROK_EMOTIONS = grokEmotions(GROK_MOTION);
