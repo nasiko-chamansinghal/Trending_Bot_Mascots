@@ -1,6 +1,5 @@
 import { easeOutQuint } from './inertia';
 import { easeInOutCubic, hexToRgb } from './math';
-import { nextUid } from './uid';
 
 function clamp(value: number): number {
   return value < 0 ? 0 : value > 1 ? 1 : value;
@@ -139,183 +138,7 @@ const notify: EffectDef = {
   },
 };
 
-interface ArcSeed {
-  a: number;
-  k: number;
-  tilt: number;
-  speed: number;
-  phase: number;
-  sweep: number;
-  hue: number;
-  hueSpan: number;
-  width: number;
-  cy: number;
-}
-
-const ARC_POINTS = 64;
-const rnd = (n: number): number => fraction(n * 7 + 3);
 const wheel = (hue: number): string => `hsl(${((hue % 360) + 360) % 360} 90% 58%)`;
-
-const RING_SEEDS: ArcSeed[] = Array.from({ length: 6 }, (_, i) => ({
-  a: 1.3 + rnd(i) * 0.1,
-  k: 0.05 + rnd(i + 10) * 0.4,
-  tilt: (i / 6) * Math.PI + rnd(i + 20) * 0.5,
-  speed: 3 + rnd(i + 30) * 0.7,
-  phase: rnd(i + 40) * TAU,
-  sweep: 0.6 + rnd(i + 50) * 0.25,
-  hue: (i * 360) / 6 + rnd(i + 60) * 30,
-  hueSpan: 60 + rnd(i + 70) * 60,
-  width: 0.05 + rnd(i + 80) * 0.012,
-  cy: 0.1,
-}));
-
-const COMET_SEEDS: ArcSeed[] = Array.from({ length: 4 }, (_, i) => {
-  const d = i - 1.5;
-  return {
-    a: 0.85 * (1 + d * 0.03),
-    k: (0.15 / 0.85) * (1 + d * 0.16),
-    tilt: (34 * Math.PI) / 180 + d * 0.035,
-    speed: 210 / 360,
-    phase: -i * 0.045 + rnd(i + 90) * 0.012,
-    sweep: 0.34,
-    hue: i * 85 + rnd(i + 100) * 20,
-    hueSpan: 80,
-    width: 0.095,
-    cy: 0,
-  };
-});
-
-const POWER_SEEDS: ArcSeed[] = Array.from({ length: 5 }, (_, i) => ({
-  a: 1.25 + i * 0.08,
-  k: 0.12 + (i % 2) * 0.15,
-  tilt: (i * Math.PI) / 2.5,
-  speed: 4.5,
-  phase: i * 0.8,
-  sweep: 0.45,
-  hue: 45 + i * 15,
-  hueSpan: 50,
-  width: 0.06,
-  cy: 0,
-}));
-
-const VORTEX_SEEDS: ArcSeed[] = RING_SEEDS.slice(0, 3).map((seed) => ({ ...seed, speed: 2.5 }));
-
-function arcSet(layer: SVGGElement, behind: SVGGElement, b: Bounds, seeds: ArcSeed[]) {
-  const defs = node('defs', {}, layer);
-  const arcs = seeds.map((seed) => {
-    const id = `fxarc${nextUid()}`;
-    const reach = seed.a * b.r;
-    const gx = Math.cos(seed.tilt) * reach;
-    const gy = Math.sin(seed.tilt) * reach;
-    const gradient = node(
-      'linearGradient',
-      {
-        id,
-        gradientUnits: 'userSpaceOnUse',
-        x1: b.cx - gx,
-        y1: b.cy + seed.cy * b.r - gy,
-        x2: b.cx + gx,
-        y2: b.cy + seed.cy * b.r + gy,
-      },
-      defs,
-    );
-    [0, 0.5, 1].forEach((stop) => {
-      node('stop', { offset: stop, 'stop-color': wheel(seed.hue + seed.hueSpan * stop) }, gradient);
-    });
-    const style = {
-      fill: 'none',
-      stroke: `url(#${id})`,
-      'stroke-width': seed.width * b.r,
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-    };
-    return { front: node('path', style, layer), back: node('path', style, behind) };
-  });
-  return (t: number, alpha: (index: number) => number): void => {
-    seeds.forEach((seed, i) => {
-      const spin = seed.phase + t * seed.speed * TAU;
-      const span = seed.sweep * TAU;
-      const cu = Math.cos(seed.tilt);
-      const su = Math.sin(seed.tilt);
-      const kz = Math.sqrt(Math.max(0, 1 - seed.k * seed.k));
-      let front = '';
-      let back = '';
-      let previous: boolean | null = null;
-      for (let p = 0; p <= ARC_POINTS; p++) {
-        const th = spin + (p / ARC_POINTS) * span;
-        const ct = Math.cos(th);
-        const st = Math.sin(th);
-        const x = b.cx + seed.a * (ct * cu - st * su * seed.k) * b.r;
-        const y = b.cy + (seed.a * (ct * su + st * cu * seed.k) + seed.cy) * b.r;
-        const isBehind = seed.a * st * kz < 0;
-        const command = isBehind !== previous ? 'M' : 'L';
-        if (isBehind) back += `${command}${x.toFixed(1)} ${y.toFixed(1)}`;
-        else front += `${command}${x.toFixed(1)} ${y.toFixed(1)}`;
-        previous = isBehind;
-      }
-      const arc = arcs[i] as { front: SVGPathElement; back: SVGPathElement };
-      const opacity = String(alpha(i));
-      arc.front.setAttribute('d', front);
-      arc.back.setAttribute('d', back);
-      arc.front.setAttribute('opacity', opacity);
-      arc.back.setAttribute('opacity', opacity);
-    });
-  };
-}
-
-const comet: EffectDef = {
-  duration: 2.4,
-  still: 0.9,
-  build(layer, b, behind) {
-    const draw = arcSet(layer, behind, b, COMET_SEEDS);
-    return {
-      frame(t) {
-        const fade = clamp((t - 0.15) / 0.25) * clamp((1.95 - t) / 0.3);
-        draw(t, () => fade);
-      },
-    };
-  },
-};
-
-const orbit: EffectDef = {
-  duration: 3.6,
-  still: 0.9,
-  build(layer, b, behind) {
-    const draw = arcSet(layer, behind, b, RING_SEEDS);
-    return {
-      frame(t) {
-        const fade = clamp(t / 0.8) * clamp((3.6 - t) / 0.9);
-        draw(t, (i) => fade * clamp((t - i * 0.13) / 0.3));
-      },
-    };
-  },
-};
-
-const power: EffectDef = {
-  duration: Number.POSITIVE_INFINITY,
-  still: 0.5,
-  build(layer, b, behind) {
-    const draw = arcSet(layer, behind, b, POWER_SEEDS);
-    return {
-      frame(t) {
-        draw(t, (i) => 0.85 + 0.15 * Math.sin(t * 10 + i));
-      },
-    };
-  },
-};
-
-const vortex: EffectDef = {
-  duration: Number.POSITIVE_INFINITY,
-  still: 0.6,
-  build(layer, b, behind) {
-    const draw = arcSet(layer, behind, b, VORTEX_SEEDS);
-    return {
-      frame(t) {
-        draw(t, () => 0.7);
-      },
-    };
-  },
-};
 
 const FLAME = ['#ffffff', '#fbbf24', '#ef4444'];
 
@@ -431,11 +254,7 @@ const EFFECTS: Record<string, EffectDef> = {
   think: loading,
   alert,
   notify,
-  comet,
   burst,
-  orbit,
-  power,
-  vortex,
   rocket,
   dj,
   love,
