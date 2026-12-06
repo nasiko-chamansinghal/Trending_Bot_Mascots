@@ -10,6 +10,7 @@ const ARCH_CURL = 0.2;
 const ARCH_GAP = 0.68;
 const ARCH_STEPS = 48;
 const CAP_STEPS = 16;
+const FOLD_STEPS = 12;
 const FLAT_LOOK: Point = [14, 10];
 const FLAT_SQUEEZE = 0.5;
 
@@ -267,23 +268,101 @@ function sweep(c: Point, r: number, from: number, to: number, steps: number): Po
   });
 }
 
-function arch(eye: Ring, gap: number): Ring {
+interface Capsule {
+  mid: Point;
+  heading: number;
+  bend: number;
+  length: number;
+  thick: number;
+}
+
+function archCapsule(eye: Ring, gap: number): Capsule {
   const [cx, cy] = centroid(eye);
   const { w, h } = bounds(eye);
   const width = Math.min(0.63 * (w + h), ARCH_GAP * gap);
   const t = 0.34 * width;
   const r = (width - t) / 2;
   const tall = r * (1 + Math.sin(ARCH_CURL)) + t;
-  const c: Point = [cx, cy - 0.08 * h + tall / 2 - r - t / 2];
-  const end = (a: number): Point => [c[0] + r * Math.cos(a), c[1] - r * Math.sin(a)];
-  const left = Math.PI + ARCH_CURL;
-  const right = -ARCH_CURL;
+  const bend = Math.PI + 2 * ARCH_CURL;
+  return {
+    mid: [cx, cy - 0.08 * h + tall / 2 - 2 * r - t / 2],
+    heading: 0,
+    bend,
+    length: r * bend,
+    thick: t,
+  };
+}
+
+function pillCapsule(eye: Ring): Capsule {
+  const [cx, cy] = centroid(eye);
+  let xx = 0;
+  let yy = 0;
+  let xy = 0;
+  for (const [x, y] of eye) {
+    xx += (x - cx) ** 2;
+    yy += (y - cy) ** 2;
+    xy += (x - cx) * (y - cy);
+  }
+  const axis = 0.5 * Math.atan2(2 * xy, xx - yy);
+  const heading = Math.sin(axis) < 0 ? axis + Math.PI : axis;
+  const along = eye.map(([x, y]) => (x - cx) * Math.cos(heading) + (y - cy) * Math.sin(heading));
+  const across = eye.map(([x, y]) => (y - cy) * Math.cos(heading) - (x - cx) * Math.sin(heading));
+  const thick = Math.max(...across) - Math.min(...across);
+  const full = Math.max(...along) - Math.min(...along);
+  return { mid: [cx, cy], heading, bend: 0, length: Math.max(full - thick, 0.01), thick };
+}
+
+function capsuleRing({ mid, heading, bend, length, thick }: Capsule): Ring {
+  const k = bend / length;
+  const at = (s: number): Point =>
+    Math.abs(k) < 1e-6
+      ? [mid[0] + s * Math.cos(heading), mid[1] + s * Math.sin(heading)]
+      : [
+          mid[0] + (Math.sin(heading + k * s) - Math.sin(heading)) / k,
+          mid[1] - (Math.cos(heading + k * s) - Math.cos(heading)) / k,
+        ];
+  const side = (s: number, d: number): Point => {
+    const p = at(s);
+    const a = heading + k * s + Math.PI / 2;
+    return [p[0] + d * Math.cos(a), p[1] + d * Math.sin(a)];
+  };
+  const cap = (s: number, from: number): Point[] => {
+    const p = at(s);
+    return Array.from({ length: CAP_STEPS + 1 }, (_, i) => {
+      const a = from - (Math.PI * i) / CAP_STEPS;
+      return [p[0] + (thick / 2) * Math.cos(a), p[1] + (thick / 2) * Math.sin(a)] as Point;
+    });
+  };
+  const half = length / 2;
+  const span = (from: number, to: number, d: number): Point[] =>
+    Array.from({ length: ARCH_STEPS + 1 }, (_, i) => side(from + ((to - from) * i) / ARCH_STEPS, d));
   return [
-    ...sweep(c, r + t / 2, left, right, ARCH_STEPS),
-    ...sweep(end(right), t / 2, right, right - Math.PI, CAP_STEPS),
-    ...sweep(c, r - t / 2, right, left, ARCH_STEPS),
-    ...sweep(end(left), t / 2, left + Math.PI, left, CAP_STEPS),
+    ...span(-half, half, thick / 2),
+    ...cap(half, heading + k * half + Math.PI / 2),
+    ...span(half, -half, -thick / 2),
+    ...cap(-half, heading - k * half - Math.PI / 2),
   ];
+}
+
+function arch(eye: Ring, gap: number): Ring {
+  return capsuleRing(archCapsule(eye, gap));
+}
+
+function folds(eye: Ring, gap: number, inward: number): Ring[] {
+  const from = pillCapsule(eye);
+  const to = archCapsule(eye, gap);
+  const end = inward > 0 ? { ...to, heading: 0 } : { ...to, heading: Math.PI, bend: -to.bend };
+  return Array.from({ length: FOLD_STEPS }, (_, i) => {
+    const u = (i + 1) / (FOLD_STEPS + 1);
+    const e = u * u * (3 - 2 * u);
+    return capsuleRing({
+      mid: [from.mid[0] + (end.mid[0] - from.mid[0]) * e, from.mid[1] + (end.mid[1] - from.mid[1]) * e],
+      heading: from.heading + (end.heading - from.heading) * e,
+      bend: end.bend * e,
+      length: from.length + (end.length - from.length) * e,
+      thick: from.thick + (end.thick - from.thick) * e,
+    });
+  });
 }
 
 function dot(eye: Ring): Ring {
@@ -294,10 +373,18 @@ function dot(eye: Ring): Ring {
   return sweep(c, r, 0, 2 * Math.PI, ARCH_STEPS * 2).slice(0, -1);
 }
 
-export function moveEyes(calm: EyePair): Record<'arc' | 'dot', EyePair> {
+export function moveEyes(calm: EyePair): Record<string, EyePair> {
   const [a, b] = calm.map(centroid) as [Point, Point];
   const gap = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const fit = (make: (eye: Ring) => Ring): EyePair =>
-    calm.map((eye) => normalizeRing(make(eye), eye.length, false)) as EyePair;
-  return { arc: fit((eye) => arch(eye, gap)), dot: fit(dot) };
+  const fit = (make: (eye: Ring, i: number) => Ring): EyePair =>
+    calm.map((eye, i) => normalizeRing(make(eye, i), eye.length, false)) as EyePair;
+  const inward = (i: number): number => ((i === 0) === a[0] <= b[0] ? 1 : -1);
+  const steps = calm.map((eye, i) => folds(eye, gap, inward(i)));
+  const fold = Array.from({ length: FOLD_STEPS }, (_, k) => fit((_eye, i) => steps[i]?.[k] as Ring));
+  return {
+    arc: fit((eye) => arch(eye, gap)),
+    dot: fit(dot),
+    ...Object.fromEntries(fold.map((pair, k) => [`fold${k}`, pair])),
+    ...Object.fromEntries(fold.map((_, k) => [`unfold${k}`, fold[FOLD_STEPS - 1 - k] as EyePair])),
+  };
 }

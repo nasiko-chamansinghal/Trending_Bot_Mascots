@@ -551,6 +551,9 @@ export interface IdleConfig {
 const THEME_FADE_MS = 360;
 const FOLLOW_EASE = 0.12;
 const TEMPO = 0.8;
+const FOLD_STEP = /^(un)?fold\d+$/;
+const FOLD_STEP_MS = 20;
+const FOLD_SPEED = 45;
 
 export interface EngineOptions {
   character?: string;
@@ -939,7 +942,23 @@ export class EmotionEngine {
     return this.clock;
   }
 
+  private routeFold(slot: string): boolean {
+    const from = this.exprSlot;
+    if (slot === from || FOLD_STEP.test(slot) || FOLD_STEP.test(from)) return false;
+    const kind = slot === 'arc' ? 'fold' : from === 'arc' ? 'unfold' : null;
+    const family = this.character.eyeFamily;
+    if (!kind || !family[`${kind}0`]) return false;
+    this.ringBlinkQ = [];
+    let i = 0;
+    for (; family[`${kind}${i}`]; i++) {
+      this.ringBlinkQ.push({ at: this.clock + i * FOLD_STEP_MS, slot: `${kind}${i}`, speed: FOLD_SPEED });
+    }
+    this.ringBlinkQ.push({ at: this.clock + i * FOLD_STEP_MS, slot, speed: FOLD_SPEED });
+    return true;
+  }
+
   private setExpr(slot: string, speed?: number): void {
+    if (this.routeFold(slot)) return;
     if (slot === this.exprSlot && this.ringSpring.x >= 0.999) return;
     const pair = this.character.eyeFamily[slot];
     if (!pair) return;
