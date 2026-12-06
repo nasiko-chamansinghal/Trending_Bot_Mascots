@@ -6,35 +6,6 @@ import { CENTER, FEET } from './layout';
 const BODY = '@base';
 const EYE = '@eye';
 
-const SNOOZE_MS = 3600;
-const SNOOZE_SCALE = 0.84;
-
-function snoozing(t: number): Pose {
-  const breath = (1 - Math.cos((2 * Math.PI * t) / SNOOZE_MS)) / 2;
-  const props: Record<string, number> = {};
-  ['zA', 'zB', 'zC'].forEach((id, i) => {
-    const u = frac(t / SNOOZE_MS - i / 3);
-    props[`${id}X`] = lerp(178, 214, u) + 3 * Math.sin(2 * Math.PI * u * 1.2 + i);
-    props[`${id}Y`] = lerp(62, 26, u);
-    props[`${id}S`] = lerp(9, 21, smooth(u));
-    props[`${id}A`] = lerp(-14, 8, u);
-    props[`${id}O`] = smooth(span(u, 0, 0.16)) * (1 - smooth(span(u, 0.7, 1)));
-  });
-  return {
-    body: {
-      color: BODY,
-      scale: SNOOZE_SCALE,
-      x: -12,
-      y: FEET * (1 - SNOOZE_SCALE),
-      rotate: -1.5,
-      scaleX: 1.04 + 0.014 * breath,
-      scaleY: 0.95 - 0.024 * breath,
-    },
-    eyes: { both: { y: 0.8 * breath, color: EYE } },
-    props,
-  };
-}
-
 const TYPING_MS = 3600;
 const TYPE_SCALE = 0.78;
 const TYPE_X = -18;
@@ -150,15 +121,6 @@ function loadingBlocks(t: number): Pose {
     props,
   };
 }
-
-export const SNOOZING = loopEmotion(
-  {
-    id: '52',
-    name: 'Snoozing',
-    desc: 'Fast asleep: eyes shut, a slow squashy breath, and bold Zs that float up one after another',
-  },
-  { duration: SNOOZE_MS, poster: 1500, expr: 'closed2', pose: snoozing },
-);
 
 export const TYPING = loopEmotion(
   {
