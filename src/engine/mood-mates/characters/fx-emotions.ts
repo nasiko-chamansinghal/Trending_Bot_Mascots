@@ -8,6 +8,7 @@ export interface EyeSlots {
   right: string;
   happy: string;
   squint: string;
+  joy: string;
 }
 
 export const BLOCK_SLOTS: EyeSlots = {
@@ -18,6 +19,7 @@ export const BLOCK_SLOTS: EyeSlots = {
   right: 'lookRight',
   happy: 'happy',
   squint: 'squint',
+  joy: 'happy',
 };
 
 export const PUMPKIN_SLOTS: EyeSlots = {
@@ -28,6 +30,7 @@ export const PUMPKIN_SLOTS: EyeSlots = {
   right: 'pill',
   happy: 'arc',
   squint: 'pill',
+  joy: 'arc',
 };
 
 const CLOSED_EYES = { open: 0, scaleX: 0.05, scaleY: 0.05 };
