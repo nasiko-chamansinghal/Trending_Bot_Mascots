@@ -105,10 +105,39 @@ function fearEmotion(calm: string, [growX, growY]: EyeGrow): Record<string, unkn
   });
 }
 
+const SHY_DIP = -6 * (Math.PI / 180);
+
+export function shyEmotion(calm: string): Record<string, unknown> {
+  return emotion({
+    transition: 560,
+    pool: [calm],
+    blinkMs: [2200, 4200],
+    body: { rotate: 4, y: 1, scale: 0.98, breathe: 0.012, cheeks: 1 },
+    eyes: { both: { y: 2, scaleX: 0.94, scaleY: 0.94, lookX: 3, lookY: 3 } },
+    anims: [
+      { target: 'eyes', prop: 'lookX', type: 'glance', amp: 3, period: 3400 },
+      { target: 'body', prop: 'rotate', type: 'sine', amp: 1.2, period: 3000 },
+    ],
+    sequence: {
+      settle: 'base',
+      frames: [
+        { at: 0, body: { cheeks: 0, scale: 1, y: 0, pitch: 0 }, eyes: { both: { lookY: 0 } } },
+        { at: 280, body: { scale: 0.96, y: 3, pitch: SHY_DIP }, eyes: { both: { lookY: 5 } } },
+        {
+          at: 1100,
+          body: { cheeks: 1, scale: 0.98, y: 1, pitch: SHY_DIP / 2 },
+          eyes: { both: { lookY: 3 } },
+        },
+      ],
+    },
+  });
+}
+
 export function fxEmotions(s: EyeSlots, grow: EyeGrow = FEAR_GROW): Record<string, Record<string, unknown>> {
   return {
     ...agentStates(s),
     ...momentStates(s),
+    '14': shyEmotion(s.calm),
     '22': fearEmotion(s.calm, grow),
     '30': collapsing({
       pool: [s.up],
