@@ -1,4 +1,5 @@
 import { agentStates } from './agent-states';
+import { momentStates } from './moments';
 
 export interface EyeSlots {
   calm: string;
@@ -107,6 +108,7 @@ function fearEmotion(calm: string, [growX, growY]: EyeGrow): Record<string, unkn
 export function fxEmotions(s: EyeSlots, grow: EyeGrow = FEAR_GROW): Record<string, Record<string, unknown>> {
   return {
     ...agentStates(s),
+    ...momentStates(s),
     '22': fearEmotion(s.calm, grow),
     '30': collapsing({
       pool: [s.up],

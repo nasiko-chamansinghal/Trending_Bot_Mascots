@@ -28,6 +28,7 @@ const SITE_URL = (
 
 // App states an agent is likely to wire up, and the emotion that fits each, looked up by name.
 const STATES = [
+  ['Chat opens or user returns', 'Hello'],
   ['Resting, nothing happening', 'Idle'],
   ['User is typing or speaking', 'Listening'],
   ['Message received', 'Got It'],
@@ -45,10 +46,28 @@ const STATES = [
   ['Declined or not allowed', 'Refusing'],
   ['New message or notification', 'Notification'],
   ['Disconnected or service unavailable', 'Offline'],
+  ['Chat ends or user signs out', 'Goodbye'],
   ['Inactive for a long time', 'Sleeping'],
 ];
 // Emotions offered to an AI in the suggested system prompt.
-const PROMPT_EMOTIONS = ['Idle', 'Happy', 'Thinking', 'Puzzled', 'Surprised', 'Down', 'Done', 'Error', 'Refusing', 'Love Strike'];
+const PROMPT_EMOTIONS = [
+  'Idle',
+  'Happy',
+  'Laughing',
+  'Wink',
+  'Proud',
+  'Thanks',
+  'Thinking',
+  'Puzzled',
+  'Unsure',
+  'Surprised',
+  'Down',
+  'Sorry',
+  'Done',
+  'Error',
+  'Refusing',
+  'Love Strike',
+];
 const EXAMPLE_CHARACTER = 'ghosty';
 
 async function engineData() {
