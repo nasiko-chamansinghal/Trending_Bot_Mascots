@@ -213,8 +213,8 @@ function chain(id: string, name: string, desc: string, parts: Move[]): Move {
 const LIVELY = chain(
   '87',
   'Lively',
-  'Never sits still: hops, looks around, shrinks and pops, wobbles, peeks away and looks down, one after another on a loop',
-  [HOP, LOOK, SHRINK, WOBBLE, PEEK, WIDE, DOWN],
+  'Never sits still: wobbles, looks around, hops, shrinks and pops, peeks away, goes wide-eyed and looks down, one after another on a loop',
+  [WOBBLE, LOOK, HOP, SHRINK, PEEK, WIDE, DOWN],
 );
 
 function eyeScale(keys: EyeKey[]): (at: number) => [number, number] {
