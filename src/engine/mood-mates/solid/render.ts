@@ -1,3 +1,4 @@
+import { createCheeks } from '../../shared/cheeks';
 import { createShiver, createWash } from '../../shared/fear';
 import { createHoops, hashString, unionOutline } from '../../shared/hoops';
 import { hexToRgb, lerpColor } from '../../shared/math';
@@ -526,6 +527,8 @@ export function createSolidBall(container: HTMLElement, opts: BallOptions): Ball
     plateStops[0]?.setAttribute('stop-color', lerpColor(plateLook.top, inverse.top, tone));
     plateStops[1]?.setAttribute('stop-color', lerpColor(plateLook.bottom, inverse.bottom, tone));
   }
+  const cheeks = createCheeks(id, defs);
+  eyeG.appendChild(cheeks.node);
   const eyes: [EyeNode, EyeNode] = [0, 1].map(() => {
     const node = el('path', { fill: palette.eye, stroke: 'none', 'stroke-width': '1.6' }) as SVGPathElement;
     eyeG.appendChild(node);
@@ -1114,6 +1117,7 @@ export function createSolidBall(container: HTMLElement, opts: BallOptions): Ball
     if (b.chill > 0.001) washPaint.tint(b.color);
     eyePolys[0] = setEye(eyes[0], pose.left, m, sketch, bodyTf, sqx, sqy);
     eyePolys[1] = setEye(eyes[1], pose.right, m, sketch, bodyTf, sqx, sqy);
+    cheeks.update(sketchOn ? 0 : b.cheeks, eyePolys, b.color, bodyTf);
     setMouth(pose.mouth, m, sketch, bodyTf, sqx, sqy);
     if (fur) {
       showFur(!sketchOn);

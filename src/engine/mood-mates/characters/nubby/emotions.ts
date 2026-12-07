@@ -112,17 +112,17 @@ export const NUBBY_EMOTIONS: Record<string, Record<string, unknown>> = {
     },
   }),
   '14': emo({
-    desc: 'Gaze slides down and away under a shy lid as the block blushes pink',
+    desc: 'Gaze slides down and away under a shy lid as soft pink cheeks bloom on the block',
     pool: ['shy', 'lookDown'],
     poolMs: [3000, 5500],
     blinkMs: [3000, 6000],
-    body: { rotate: 4, color: '@blush', scaleY: 0.985, scaleX: 1.01 },
+    body: { rotate: 4, cheeks: 1, scaleY: 0.985, scaleX: 1.01 },
     anims: [look('lookX', 'sine', 1.5, 2600)],
     sequence: {
       settle: 'hold',
       frames: [
-        { at: 0, body: { color: '@base' } },
-        { at: 1500, body: { color: '@blush' } },
+        { at: 0, body: { cheeks: 0 } },
+        { at: 1100, body: { cheeks: 1 } },
       ],
     },
   }),

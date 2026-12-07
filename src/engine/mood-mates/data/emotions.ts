@@ -72,7 +72,7 @@ export const EMOTION_SEED: EmotionRaw[] = [
     id: '14',
     name: 'Shy',
     group: 'emotion',
-    desc: 'Gaze slips off to one side as the cheeks slowly blush over a second, lips in a tiny pout',
+    desc: 'Eyes drop and glance away under a bashful dip as soft pink cheeks bloom on the face over a second',
   },
   {
     id: '15',
