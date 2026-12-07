@@ -30,16 +30,21 @@ const SITE_URL = (
 const STATES = [
   ['Resting, nothing happening', 'Idle'],
   ['User is typing or speaking', 'Listening'],
+  ['Message received', 'Got It'],
   ['Request sent, waiting', 'Thinking'],
+  ['Reading files, pages or docs', 'Reading'],
   ['Long task in progress', 'Busy'],
   ['Searching or fetching', 'Searching'],
+  ['Needs approval or an answer from the user', 'Waiting on You'],
   ['Answer streaming in', 'Replying'],
   ['Success, task finished', 'Done'],
   ['Positive result', 'Happy'],
   ['Error or failed request', 'Error'],
+  ['Trying a failed step again', 'Retrying'],
   ['Unclear input', 'Puzzled'],
   ['Declined or not allowed', 'Refusing'],
   ['New message or notification', 'Notification'],
+  ['Disconnected or service unavailable', 'Offline'],
   ['Inactive for a long time', 'Sleeping'],
 ];
 // Emotions offered to an AI in the suggested system prompt.

@@ -130,6 +130,36 @@ export const EMOTION_SEED: EmotionRaw[] = [
     desc: 'Reading eye shapes rotate at high speed while the gaze sweeps rapidly side to side',
   },
   {
+    id: '90',
+    name: 'Waiting on You',
+    group: 'agent',
+    desc: 'Looks straight at you with hopeful lifted eyes and a head tilt, giving a small your-turn hop every few seconds',
+  },
+  {
+    id: '91',
+    name: 'Got It',
+    group: 'agent',
+    desc: 'A quick double nod the moment a message arrives, then calm attention',
+  },
+  {
+    id: '92',
+    name: 'Reading',
+    group: 'agent',
+    desc: 'Leaning in, the eyes sweep steadily left to right and drop a line at a time, like reading a page',
+  },
+  {
+    id: '93',
+    name: 'Retrying',
+    group: 'agent',
+    desc: 'Shakes itself off, then leans in with narrowed, determined eyes to try again',
+  },
+  {
+    id: '94',
+    name: 'Offline',
+    group: 'agent',
+    desc: 'The colour drains to grey and the eyes go to flat dashes, no breathing, just a faint flicker now and then',
+  },
+  {
     id: '61',
     name: 'Alert',
     group: 'custom',
