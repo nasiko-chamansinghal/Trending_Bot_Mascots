@@ -1,4 +1,5 @@
 import { agentStates } from './agent-states';
+import { momentStates } from './moments';
 
 export interface EyeSlots {
   calm: string;
@@ -8,6 +9,7 @@ export interface EyeSlots {
   right: string;
   happy: string;
   squint: string;
+  joy: string;
 }
 
 export const BLOCK_SLOTS: EyeSlots = {
@@ -18,6 +20,7 @@ export const BLOCK_SLOTS: EyeSlots = {
   right: 'lookRight',
   happy: 'happy',
   squint: 'squint',
+  joy: 'happy',
 };
 
 export const PUMPKIN_SLOTS: EyeSlots = {
@@ -28,6 +31,7 @@ export const PUMPKIN_SLOTS: EyeSlots = {
   right: 'pill',
   happy: 'arc',
   squint: 'pill',
+  joy: 'arc',
 };
 
 const CLOSED_EYES = { open: 0, scaleX: 0.05, scaleY: 0.05 };
@@ -104,6 +108,7 @@ function fearEmotion(calm: string, [growX, growY]: EyeGrow): Record<string, unkn
 export function fxEmotions(s: EyeSlots, grow: EyeGrow = FEAR_GROW): Record<string, Record<string, unknown>> {
   return {
     ...agentStates(s),
+    ...momentStates(s),
     '22': fearEmotion(s.calm, grow),
     '30': collapsing({
       pool: [s.up],

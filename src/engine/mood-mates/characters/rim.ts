@@ -209,6 +209,7 @@ const SLOTS: EyeSlots = {
   right: 'g16',
   happy: 'g19',
   squint: 'g7',
+  joy: 'arc',
 };
 
 const BASE_ANIMS: AnimSpec[] = [{ target: 'body', prop: 'rotate', type: 'sine', amp: 0.8, period: 5200 }];

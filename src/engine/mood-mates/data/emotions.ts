@@ -33,6 +33,18 @@ export const EMOTION_SEED: EmotionRaw[] = [
     desc: 'Wide, calm and scanning eye shapes rotate quickly, head tilted, mouth a small o',
   },
   {
+    id: '95',
+    name: 'Hello',
+    group: 'life',
+    desc: 'Pops up from a crouch with happy ∩ eyes, a double hop and a friendly head tilt, then settles into idle',
+  },
+  {
+    id: '96',
+    name: 'Goodbye',
+    group: 'life',
+    desc: 'A slow nod with happy ∩ eyes that soften and close as it sinks gently down',
+  },
+  {
     id: '10',
     name: 'Happy',
     group: 'emotion',
@@ -79,6 +91,42 @@ export const EMOTION_SEED: EmotionRaw[] = [
     name: 'Fear',
     group: 'emotion',
     desc: 'Eyes stretch into tall ovals as a cold purple wash creeps down from the top, the body shivering with two wavy shiver lines beside it',
+  },
+  {
+    id: '23',
+    name: 'Wink',
+    group: 'emotion',
+    desc: 'A playful tilt as one eye squeezes shut for a moment and opens again',
+  },
+  {
+    id: '24',
+    name: 'Laughing',
+    group: 'emotion',
+    desc: 'Squeezed happy ∩ eyes and rapid little squash bounces, rocking side to side with the giggles',
+  },
+  {
+    id: '25',
+    name: 'Proud',
+    group: 'emotion',
+    desc: 'Chin up with content half-lidded eyes, puffing up a little bigger and holding it',
+  },
+  {
+    id: '26',
+    name: 'Unsure',
+    group: 'emotion',
+    desc: 'Eyes slide off to the side and glance back as it gives a small double shrug',
+  },
+  {
+    id: '97',
+    name: 'Thanks',
+    group: 'emotion',
+    desc: 'A warm blush and happy ∩ eyes as it dips into a small bow and rises again',
+  },
+  {
+    id: '98',
+    name: 'Sorry',
+    group: 'emotion',
+    desc: 'Drooping eyes and a low bow, then a small sheepish glance up at you',
   },
   {
     id: '30',
@@ -128,6 +176,36 @@ export const EMOTION_SEED: EmotionRaw[] = [
     name: 'Searching',
     group: 'agent',
     desc: 'Reading eye shapes rotate at high speed while the gaze sweeps rapidly side to side',
+  },
+  {
+    id: '90',
+    name: 'Waiting on You',
+    group: 'agent',
+    desc: 'Looks straight at you with hopeful lifted eyes and a head tilt, giving a small your-turn hop every few seconds',
+  },
+  {
+    id: '91',
+    name: 'Got It',
+    group: 'agent',
+    desc: 'A quick double nod the moment a message arrives, then calm attention',
+  },
+  {
+    id: '92',
+    name: 'Reading',
+    group: 'agent',
+    desc: 'Leaning in, the eyes sweep steadily left to right and drop a line at a time, like reading a page',
+  },
+  {
+    id: '93',
+    name: 'Retrying',
+    group: 'agent',
+    desc: 'Shakes itself off, then leans in with narrowed, determined eyes to try again',
+  },
+  {
+    id: '94',
+    name: 'Offline',
+    group: 'agent',
+    desc: 'The colour drains to grey and the eyes go to flat dashes, no breathing, just a faint flicker now and then',
   },
   {
     id: '61',

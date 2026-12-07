@@ -17,6 +17,7 @@ const PEAK_SLOTS: EyeSlots = {
   right: 'g16',
   happy: 'g19',
   squint: 'g7',
+  joy: 'arc',
 };
 
 const GROK = grokEmotions(PEAK_MOTION);
