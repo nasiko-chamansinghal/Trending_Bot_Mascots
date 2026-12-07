@@ -1,3 +1,4 @@
+import { createCheeks } from '../shared/cheeks';
 import { createShiver, createWash } from '../shared/fear';
 import { createHoops, hashString } from '../shared/hoops';
 import { createRibbons } from '../shared/ribbons';
@@ -219,6 +220,8 @@ export function createBall(container: HTMLElement, opts: BallOptions): BallHandl
 
   const eyeL = buildEye(0);
   const eyeR = buildEye(1);
+  const cheeks = createCheeks(id, defs);
+  faceHost.appendChild(cheeks.node);
   faceHost.appendChild(eyeL.node);
   faceHost.appendChild(eyeR.node);
   if (faceG) bodyG.appendChild(faceG);
@@ -313,6 +316,7 @@ export function createBall(container: HTMLElement, opts: BallOptions): BallHandl
     k: number,
     sketch: number,
     yaw: number,
+    wantShape: boolean,
   ): Array<[number, number]> | null {
     const ring = pose.ring;
     if (ring && ring !== eye.ring) {
@@ -376,7 +380,7 @@ export function createBall(container: HTMLElement, opts: BallOptions): BallHandl
       eye.node.style.stroke = stroke;
       eye.lastStroke = stroke;
     }
-    if (!fur) return null;
+    if (!wantShape) return null;
     const turn = ((pose.rotate || 0) * Math.PI) / 180;
     const cosT = Math.cos(turn);
     const sinT = Math.sin(turn);
@@ -574,8 +578,10 @@ export function createBall(container: HTMLElement, opts: BallOptions): BallHandl
     }
 
     const yaw = b.yaw || 0;
-    eyePolys[0] = setEye(eyeL, pose.left, 0, sketch, yaw);
-    eyePolys[1] = setEye(eyeR, pose.right, 1, sketch, yaw);
+    const wantShape = Boolean(fur) || b.cheeks > 0.002;
+    eyePolys[0] = setEye(eyeL, pose.left, 0, sketch, yaw, wantShape);
+    eyePolys[1] = setEye(eyeR, pose.right, 1, sketch, yaw, wantShape);
+    cheeks.update(sketchOn ? 0 : b.cheeks, eyePolys, b.color);
     if (fur) {
       showFur(!sketchOn);
       if (!sketchOn) {

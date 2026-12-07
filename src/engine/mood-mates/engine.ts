@@ -169,6 +169,7 @@ const DEFAULT_BODY = {
   zzz: 0,
   chill: 0,
   shiver: 0,
+  cheeks: 0,
   scaleX: 1,
   scaleY: 1,
   armL: 0,

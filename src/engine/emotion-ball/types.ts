@@ -15,6 +15,7 @@ export interface BodyPose {
   zzz: number;
   chill: number;
   shiver: number;
+  cheeks: number;
   orbit: number;
   yaw?: number;
   hoops?: number;
